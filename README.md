@@ -10,6 +10,17 @@ one access point with certificate verification disabled and create a device
 tracker. The integration uses the access point’s internal web interface,
 so firmware updates may require changes to the integration.
 
+## Development & AI Transparency
+
+Nuke83 conceived the project, defined its requirements, made the functional
+decisions, and provided the hardware and environment for real-world testing.
+
+OpenAI Codex (ChatGPT) generated the implementation, documentation, and
+automated tests through an interactive development process with Nuke83.
+
+Nuke83 is the project owner and maintainer and takes responsibility for
+publishing and maintaining the integration.
+
 ## Installation
 
 Choose one of the following installation methods, then follow the setup steps.
