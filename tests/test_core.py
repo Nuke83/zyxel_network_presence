@@ -3,7 +3,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 from homeassistant import bootstrap, config_entries, core, loader
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.config_validation import custom_serializer
+
 try:
     from probatio import to_field_list as convert
 except ImportError:  # Core 2026.2
@@ -69,6 +71,12 @@ async def run(path):
             {"name": "Phone", "enabled": True, "mac": row["mac"], "mode": "and"},
         )
         assert hass.states.get("device_tracker.phone").state == "home"
+        registry = er.async_get(hass)
+        tracker = registry.async_get("device_tracker.phone")
+        assert tracker is not None and tracker.unique_id
+        assert tracker.config_entry_id == entry.entry_id
+        registry.async_update_entity("device_tracker.phone", name="My phone")
+        await hass.async_block_till_done()
         await change(
             {"next_step_id": "groups"},
             {"item": "new"},
@@ -77,6 +85,17 @@ async def run(path):
             {"name": "Family", "enabled": True, "action": "save"},
         )
         assert hass.states.get("sensor.family_anzahl").state == "1"
+        restored = registry.async_get("device_tracker.phone")
+        assert restored.unique_id == tracker.unique_id
+        assert restored.name == "My phone"
+        await change(
+            {"next_step_id": "trackers"},
+            {"item": "new"},
+            {"name": "Offline", "enabled": True, "ip": "192.0.2.99", "mode": "and"},
+        )
+        offline = registry.async_get("device_tracker.offline")
+        assert offline.unique_id and offline.unique_id != tracker.unique_id
+        assert hass.states.get("device_tracker.offline").state == "not_home"
         await change({"next_step_id": "settings"}, {"interval": 20, "events": True})
         network = entry.runtime_data
         assert network.update_interval.total_seconds() == 20
