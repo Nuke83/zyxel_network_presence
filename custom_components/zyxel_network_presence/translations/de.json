@@ -1,0 +1,159 @@
+{
+  "title": "Zyxel Network Presence",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Access Point",
+        "description": "Ohne Zertifikatsprüfung ist die Verbindung verschlüsselt, die Identität des Access Points bleibt ungeprüft.",
+        "data": {
+          "name": "Name",
+          "host": "IP-Adresse oder Hostname",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "verify": "TLS-Zertifikat prüfen",
+          "enabled": "Aktiviert"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut anmelden",
+        "description": "{name}",
+        "data": {
+          "username": "Benutzername",
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung fehlgeschlagen. Adresse prüfen.",
+      "invalid_auth": "Zugangsdaten abgelehnt.",
+      "certificate": "TLS-Zertifikat ungültig oder nicht vertrauenswürdig.",
+      "invalid_response": "Geräteliste oder Antwortformat ungültig.",
+      "login_failed": "Anmeldung nicht bestätigt.",
+      "duplicate": "Dieser Access Point ist bereits eingerichtet.",
+      "bad_rule": "Mindestens ein Kriterium angeben. MAC- und IP-Format prüfen."
+    },
+    "abort": {
+      "single_instance_allowed": "Weitere Access Points über Konfigurieren hinzufügen.",
+      "removed": "Access Point entfernt.",
+      "reauth_successful": "Anmeldung erfolgreich."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Zyxel Network Presence",
+        "menu_options": {
+          "settings": "Allgemeine Einstellungen",
+          "aps": "Access Points",
+          "trackers": "Geräte-Tracker",
+          "groups": "Gruppen",
+          "forget": "Bekanntes Gerät vergessen"
+        }
+      },
+      "settings": {
+        "title": "Allgemeine Einstellungen",
+        "data": {
+          "interval": "Abfrageintervall in Sekunden",
+          "events": "Ereignisse für neue Geräte"
+        }
+      },
+      "aps": {
+        "title": "Access Points",
+        "data": {
+          "item": "Auswahl"
+        }
+      },
+      "trackers": {
+        "title": "Geräte-Tracker",
+        "description": "Neu für manuelle Eingabe oder ein erkanntes Gerät auswählen.",
+        "data": {
+          "item": "Auswahl"
+        }
+      },
+      "groups": {
+        "title": "Gruppen",
+        "data": {
+          "item": "Auswahl"
+        }
+      },
+      "forget": {
+        "title": "Bekanntes Gerät vergessen",
+        "data": {
+          "mac": "MAC-Adresse oder Präfix"
+        }
+      },
+      "manage": {
+        "title": "Verwalten",
+        "menu_options": {
+          "edit": "Bearbeiten oder ersetzen",
+          "delete": "Löschen"
+        }
+      },
+      "ap": {
+        "title": "Access Point",
+        "description": "Ohne Zertifikatsprüfung ist die Verbindung verschlüsselt, die Identität des Access Points bleibt ungeprüft. Zum Ersetzen die Verbindungsdaten ändern. Ein leeres Passwort behält das bisherige bei.",
+        "data": {
+          "name": "Name",
+          "host": "IP-Adresse oder Hostname",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "verify": "TLS-Zertifikat prüfen",
+          "enabled": "Aktiviert",
+          "replace": "Hardware ersetzen"
+        }
+      },
+      "group": {
+        "title": "Gruppe",
+        "description": "Ohne Einschlussregel werden alle Geräte berücksichtigt. Zum Abschließen Speichern wählen.\n\n{rules}",
+        "data": {
+          "name": "Name",
+          "enabled": "Aktiviert",
+          "action": "Aktion"
+        }
+      },
+      "tracker": {
+        "title": "Tracker",
+        "description": "Beispiele für Filter sind AA:BB:CC:*:*:*, 192.168.1.10-192.168.1.20 und 192.168.1.0/24.",
+        "data": {
+          "name": "Name",
+          "enabled": "Aktiviert",
+          "mac": "MAC-Adresse oder Präfix",
+          "ip": "IPv4-Adresse, Bereich oder CIDR",
+          "ssid": "SSID",
+          "mode": "MAC und IP verknüpfen"
+        }
+      },
+      "rule": {
+        "title": "Regel",
+        "description": "Beispiele für Filter sind AA:BB:CC:*:*:*, 192.168.1.10-192.168.1.20 und 192.168.1.0/24.",
+        "data": {
+          "mac": "MAC-Adresse oder Präfix",
+          "ip": "IPv4-Adresse, Bereich oder CIDR",
+          "ssid": "SSID",
+          "mode": "MAC und IP verknüpfen",
+          "ap": "Access Point",
+          "remove": "Regel entfernen"
+        }
+      },
+      "delete": {
+        "title": "Löschen bestätigen",
+        "description": "„{name}“ löschen?"
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung fehlgeschlagen. Adresse prüfen.",
+      "invalid_auth": "Zugangsdaten abgelehnt.",
+      "certificate": "TLS-Zertifikat ungültig oder nicht vertrauenswürdig.",
+      "invalid_response": "Geräteliste oder Antwortformat ungültig.",
+      "login_failed": "Anmeldung nicht bestätigt.",
+      "duplicate": "Dieser Access Point ist bereits eingerichtet.",
+      "bad_rule": "Mindestens ein Kriterium angeben. MAC- und IP-Format prüfen."
+    },
+    "abort": {
+      "referenced": "Zuerst die Filter dieser Gruppen ändern: {groups}",
+      "offline": "Nicht alle aktiven Access Points sind erreichbar oder keiner ist aktiviert.",
+      "empty": "Keine abwesenden Geräte.",
+      "connected": "Das Gerät ist wieder verbunden."
+    }
+  }
+}

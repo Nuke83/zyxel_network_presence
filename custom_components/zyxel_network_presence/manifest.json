@@ -1,0 +1,12 @@
+{
+  "domain": "zyxel_network_presence",
+  "name": "Zyxel Network Presence",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://download.zyxel.com/NWA50AX_PRO/user_guide/NWA50AX%20PRO-UG.pdf",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

@@ -1,0 +1,159 @@
+{
+  "title": "Zyxel Network Presence",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Access Point",
+        "description": "Disabling verification encrypts traffic but leaves the access point identity unverified.",
+        "data": {
+          "name": "Name",
+          "host": "IP address or hostname",
+          "username": "Username",
+          "password": "Password",
+          "verify": "Verify TLS certificate",
+          "enabled": "Enabled"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "{name}",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect. Check the address.",
+      "invalid_auth": "Credentials rejected.",
+      "certificate": "TLS certificate invalid or untrusted.",
+      "invalid_response": "Invalid station list or response.",
+      "login_failed": "Login not confirmed.",
+      "duplicate": "Access point already configured.",
+      "bad_rule": "Provide at least one criterion and check address formats."
+    },
+    "abort": {
+      "single_instance_allowed": "Use Configure to add access points.",
+      "removed": "Access point removed.",
+      "reauth_successful": "Signed in successfully."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Zyxel Network Presence",
+        "menu_options": {
+          "settings": "Settings",
+          "aps": "Access Points",
+          "trackers": "Device trackers",
+          "groups": "Groups",
+          "forget": "Forget device"
+        }
+      },
+      "settings": {
+        "title": "Settings",
+        "data": {
+          "interval": "Polling interval in seconds",
+          "events": "New device events"
+        }
+      },
+      "aps": {
+        "title": "Access Points",
+        "data": {
+          "item": "Selection"
+        }
+      },
+      "trackers": {
+        "title": "Device trackers",
+        "description": "Select New for manual entry or choose a detected device.",
+        "data": {
+          "item": "Selection"
+        }
+      },
+      "groups": {
+        "title": "Groups",
+        "data": {
+          "item": "Selection"
+        }
+      },
+      "forget": {
+        "title": "Forget device",
+        "data": {
+          "mac": "MAC address or prefix"
+        }
+      },
+      "manage": {
+        "title": "Manage",
+        "menu_options": {
+          "edit": "Edit or replace",
+          "delete": "Delete"
+        }
+      },
+      "ap": {
+        "title": "Access Point",
+        "description": "Disabling verification encrypts traffic but leaves the access point identity unverified. Change connection details to replace hardware. Leave password blank to keep it.",
+        "data": {
+          "name": "Name",
+          "host": "IP address or hostname",
+          "username": "Username",
+          "password": "Password",
+          "verify": "Verify TLS certificate",
+          "enabled": "Enabled",
+          "replace": "Replace hardware"
+        }
+      },
+      "group": {
+        "title": "Group",
+        "description": "No inclusion rules means all devices. Choose Save to finish.\n\n{rules}",
+        "data": {
+          "name": "Name",
+          "enabled": "Enabled",
+          "action": "Action"
+        }
+      },
+      "tracker": {
+        "title": "Tracker",
+        "description": "Examples include AA:BB:CC:*:*:*, 192.168.1.10-192.168.1.20 and 192.168.1.0/24.",
+        "data": {
+          "name": "Name",
+          "enabled": "Enabled",
+          "mac": "MAC address or prefix",
+          "ip": "IPv4 address, range or CIDR",
+          "ssid": "SSID",
+          "mode": "Combine MAC and IP"
+        }
+      },
+      "rule": {
+        "title": "Rule",
+        "description": "Examples include AA:BB:CC:*:*:*, 192.168.1.10-192.168.1.20 and 192.168.1.0/24.",
+        "data": {
+          "mac": "MAC address or prefix",
+          "ip": "IPv4 address, range or CIDR",
+          "ssid": "SSID",
+          "mode": "Combine MAC and IP",
+          "ap": "Access Point",
+          "remove": "Remove rule"
+        }
+      },
+      "delete": {
+        "title": "Confirm deletion",
+        "description": "Delete {name}?"
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect. Check the address.",
+      "invalid_auth": "Credentials rejected.",
+      "certificate": "TLS certificate invalid or untrusted.",
+      "invalid_response": "Invalid station list or response.",
+      "login_failed": "Login not confirmed.",
+      "duplicate": "Access point already configured.",
+      "bad_rule": "Provide at least one criterion and check address formats."
+    },
+    "abort": {
+      "referenced": "Update these groups first: {groups}",
+      "offline": "No active access point or incomplete results.",
+      "empty": "No absent devices.",
+      "connected": "Device reconnected."
+    }
+  }
+}

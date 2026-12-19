@@ -1,0 +1,17 @@
+# Keep local files private by default. Allow only project sources and docs.
+*
+!/.gitignore
+!/.env.example
+!/README.md
+!/GLOSSARY.md
+!/hacs.json
+!/docs/
+!/docs/spezifikation.md
+!/tests/
+!/tests/test_*.py
+!/custom_components/
+!/custom_components/zyxel_network_presence/
+!/custom_components/zyxel_network_presence/*.py
+!/custom_components/zyxel_network_presence/manifest.json
+!/custom_components/zyxel_network_presence/translations/
+!/custom_components/zyxel_network_presence/translations/*.json
