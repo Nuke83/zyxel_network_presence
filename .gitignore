@@ -7,6 +7,8 @@
 !/hacs.json
 !/docs/
 !/docs/spezifikation.md
+!/docs/adr/
+!/docs/adr/0001-geraete-tracker.md
 !/tests/
 !/tests/test_*.py
 !/custom_components/
@@ -15,3 +17,5 @@
 !/custom_components/zyxel_network_presence/manifest.json
 !/custom_components/zyxel_network_presence/translations/
 !/custom_components/zyxel_network_presence/translations/*.json
+!/Makefile
+!/AGENTS.md

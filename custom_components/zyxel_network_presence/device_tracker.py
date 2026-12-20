@@ -1,5 +1,9 @@
-from homeassistant.components.device_tracker import ScannerEntity
-from homeassistant.components.device_tracker.const import SourceType
+from homeassistant.components.device_tracker import SourceType
+
+try:
+    from homeassistant.components.device_tracker import BaseTrackerEntity
+except ImportError:  # Core 2026.2
+    from homeassistant.components.device_tracker.config_entry import BaseTrackerEntity
 
 from .entity import PresenceEntity
 
@@ -10,15 +14,9 @@ async def async_setup_entry(hass, entry, async_add_entities):
     )
 
 
-class Tracker(PresenceEntity, ScannerEntity):
+class Tracker(PresenceEntity, BaseTrackerEntity):
     _attr_source_type = SourceType.ROUTER
-    # Users explicitly select these trackers during setup.
-    _attr_entity_registry_enabled_default = True
-
-    @property
-    def unique_id(self) -> str:
-        """Identify the saved tracker even when no MAC address is available."""
-        return self._attr_unique_id
+    _attr_entity_category = None
 
     @property
     def is_connected(self):

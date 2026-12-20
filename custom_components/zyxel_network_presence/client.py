@@ -156,6 +156,21 @@ class Client:
                 raise Failure("invalid_response")
             return parse(r.text)
 
+    def device_metadata(self):
+        """Read optional identity fields without invalidating the station poll."""
+        fields = {}
+        for command in ("show serial-number", "show version", "show mac"):
+            try:
+                response = self.request(
+                    "/cgi-bin/zysh-cgi",
+                    {"filter": "js2", "cmd": command, "write": "0"},
+                )
+            except Failure:
+                break
+            if response.status_code == 200:
+                fields.update(parse_metadata(response.text))
+        return fields
+
     def close(self):
         try:
             if self.logged:
@@ -165,6 +180,34 @@ class Client:
         finally:
             self.logged = False
             self.session.close()
+
+
+def parse_metadata(text):
+    """Only take labelled fields from device-level responses."""
+    names = {
+        "model": "model",
+        "model_name": "model",
+        "product_name": "model",
+        "firmware_version": "sw_version",
+        "fw_version": "sw_version",
+        "serial_number": "serial_number",
+        "mac_address": "mac",
+        "mac": "mac",
+    }
+    fields = {}
+    for key, value in re.findall(
+        r"""['"]_([a-zA-Z_]+)['"]\s*:\s*['"]([^'"<>\r\n]{1,128})['"]""", text
+    ):
+        field = names.get(key.lower())
+        if not field or not value.strip():
+            continue
+        if field == "mac":
+            try:
+                value = mac(value)
+            except ValueError:
+                continue
+        fields[field] = value.strip()
+    return fields
 
 
 def probe(ap):

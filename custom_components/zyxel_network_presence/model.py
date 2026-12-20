@@ -105,3 +105,12 @@ def evaluate(obj, stations, active, failed):
         problem if problem else len(hits),
         hits,
     )
+
+
+def common_values(rows):
+    """Only expose values shared by every matching station."""
+    values = {}
+    for field, value in rows[0].items():
+        values[field] = value if all(row.get(field) == value for row in rows) else None
+    values["last_seen"] = max(row["last_seen"] for row in rows)
+    return values

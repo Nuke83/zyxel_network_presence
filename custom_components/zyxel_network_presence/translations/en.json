@@ -155,5 +155,76 @@
       "empty": "No absent devices.",
       "connected": "Device reconnected."
     }
+  },
+  "entity": {
+    "device_tracker": {
+      "tracker": {
+        "name": "Presence"
+      },
+      "shared_tracker": {
+        "name": "{tracker} Presence"
+      }
+    },
+    "sensor": {
+      "ip": {
+        "name": "IP address"
+      },
+      "shared_ip": {
+        "name": "{tracker} IP address"
+      },
+      "mac": {
+        "name": "MAC address"
+      },
+      "shared_mac": {
+        "name": "{tracker} MAC address"
+      },
+      "hostname": {
+        "name": "Hostname"
+      },
+      "shared_hostname": {
+        "name": "{tracker} Hostname"
+      },
+      "access_point": {
+        "name": "Access point"
+      },
+      "shared_access_point": {
+        "name": "{tracker} Access point"
+      },
+      "ssid": {
+        "name": "SSID"
+      },
+      "shared_ssid": {
+        "name": "{tracker} SSID"
+      },
+      "last_seen": {
+        "name": "Last seen"
+      },
+      "shared_last_seen": {
+        "name": "{tracker} Last seen"
+      },
+      "success": {
+        "name": "Last successful poll"
+      },
+      "ap_count": {
+        "name": "Devices"
+      },
+      "duration": {
+        "name": "Poll duration"
+      },
+      "error": {
+        "name": "Last error"
+      },
+      "count": {
+        "name": "Count"
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "Connection"
+      },
+      "presence": {
+        "name": "Presence"
+      }
+    }
   }
 }

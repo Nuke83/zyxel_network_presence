@@ -127,11 +127,33 @@ and `detected_at`. The first successful poll of each newly added access point
 records existing devices without firing events. Devices that rotate their
 private MAC addresses may trigger additional notifications.
 
+## Devices and upgrades
+
+Version 0.2.0 groups entities on device pages automatically. Existing entity
+IDs and custom names are preserved. Each access point has five diagnostic
+entities. Each group has a virtual device with presence and count. Discovering
+a Wi-Fi station alone does not create a device.
+
+Each configured tracker has a presence entity and six enabled diagnostic
+sensors for IP address, MAC address, hostname, access point, SSID and last
+seen. Trackers requiring the same exact MAC address share a device within
+the integration. Core 2026.12.3 keeps separate registry entries for different
+integrations even when their MAC addresses match. An IP-only filter, a MAC prefix, an SSID
+alone or a MAC OR IP rule gets a separate device even with only one match.
+
+For multiple matches, conflicting details are unknown. When a device leaves,
+its last known addresses, hostname and last sighting remain available across
+restarts. The access point and SSID become unknown. If tracking is paused or
+an outage prevents determining presence, the detail sensors are unavailable.
+
 ## Diagnostics
 
 Each access point has sensors for connection status, the last successful
 poll, connected device count, polling duration, and the last error.
 An empty but valid device list counts as a successful poll.
+After the first successful station poll per load, the integration attempts
+to read optional serial, version and MAC information. Unsupported fields
+are omitted. The device page links to the access point’s HTTPS interface.
 
 If an access point explicitly rejects the credentials, polling pauses for
 that access point until you sign in again. Home Assistant retries network
@@ -144,13 +166,10 @@ failure handling and filter rules.
 
 ## Tests
 
-With Python 3.14.11 and a virtual environment activated, run the following
-commands from the project root:
-
-```sh
-python -m pip install homeassistant==2026.12.2 pytest
-python -m pytest -q
-```
+Run `make test` with Python 3.14, uv and Make installed. The target checks
+the latest Home Assistant release on PyPI on every run, installs that exact Home
+Assistant Core version in `.venv-stable` and runs the full test suite.
+It requires network access and fails if the stable release cannot be verified.
 
 The tests use simulated Wi-Fi clients and a temporary Home Assistant
 configuration directory.

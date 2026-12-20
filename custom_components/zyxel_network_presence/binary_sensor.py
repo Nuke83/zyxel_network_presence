@@ -9,8 +9,8 @@ from .entity import PresenceEntity
 async def async_setup_entry(hass, entry, async_add_entities):
     n = entry.runtime_data
     async_add_entities(
-        [Connection(n, a, "connection", "Verbindung", True) for a in n.cfg["aps"]]
-        + [Group(n, g, "presence", "Anwesenheit") for g in n.cfg["groups"]]
+        [Connection(n, a, "connection", ap=True) for a in n.cfg["aps"]]
+        + [Group(n, g, "presence") for g in n.cfg["groups"]]
     )
 
 

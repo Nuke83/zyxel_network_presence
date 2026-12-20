@@ -83,6 +83,66 @@ gelingt, bleibt sein Verbindungssensor auf `off`. Die übrigen Access
 Points werden weiter abgefragt. Bei Netzwerkfehlern wiederholt die
 Integration die Abfrage automatisch im eingestellten Intervall.
 
+## Geräteverwaltung in Home Assistant
+
+Jeder konfigurierte Access Point erhält eine Geräteseite mit Verbindung,
+Geräteanzahl, letzter erfolgreicher Abfrage, Abfragedauer und letztem Fehler.
+Soweit verfügbar zeigt die Seite Hersteller, Modell, Firmwareversion,
+Seriennummer, MAC-Adresse und einen Link zur Weboberfläche des Access Points.
+Jede Gruppe erhält ein virtuelles Gerät mit Gruppenanwesenheit und Geräteanzahl.
+Für das gesamte Netzwerk legt die Integration kein zusätzliches Gerät an.
+
+Jeder ausdrücklich eingerichtete Geräte-Tracker erhält eine Geräteseite,
+auch wenn sein Filter mehrere WLAN-Geräte erfassen kann. Ist die Zuordnung
+über die MAC-Adresse eindeutig, soll die Integration nach Möglichkeit ein
+bereits vorhandenes Gerät einer anderen Integration mitverwenden.
+Die automatische Erkennung allein erzeugt keinen Geräteeintrag.
+Home Assistant Core 2026.12.3 verwaltet Geräte pro Konfigurationseintrag.
+Bei gleicher MAC-Adresse bleiben daher die Geräteeinträge unterschiedlicher
+Integrationen getrennt.
+
+Tracker teilen sich eine Geräteseite untereinander oder mit anderen
+Integrationen nur dann über die MAC-Adresse, wenn der Filter zwingend
+eine einzelne vollständige MAC-Adresse verlangt. Zusätzliche Bedingungen
+für IP-Adresse oder SSID sind zulässig, solange die MAC-Adresse Pflicht bleibt.
+MAC oder IP, reine IP- oder SSID-Filter und MAC-Präfixe erhalten jeweils
+eine eigene Geräteseite, selbst wenn aktuell nur ein Gerät passt.
+Mehrere Tracker mit derselben zwingend erforderlichen MAC-Adresse teilen
+sich eine Geräteseite. Ihre Entitätsnamen enthalten den jeweiligen Trackernamen.
+
+Beim Wechsel des Access Points bleibt die Gerätezuordnung unverändert.
+Der aktuelle Access Point erscheint als Sensorwert und ist kein festes
+übergeordnetes Gerät. Ändert sich die konfigurierte MAC-Adresse, prüft
+die Integration die Zuordnung erneut und löst bei Bedarf die bisherige
+Verknüpfung. Entitäten und Automationen bleiben dabei erhalten.
+
+Zum Gerät gehören der `device_tracker` und sechs eigenständige Sensoren
+für IP-Adresse, MAC-Adresse, Hostname, verbundenen Access Point, SSID
+und den Zeitpunkt „Zuletzt gesehen“.
+Alle sechs Sensoren sind standardmäßig aktiv und als Diagnoseentitäten
+eingeordnet. Die Entitäten folgen der nativen Namensgebung von Home Assistant.
+Die Integration bietet ihre neuen Entitätsnamen und Gerätebezeichnungen
+je nach Sprache von Home Assistant auf Deutsch und Englisch an.
+Signalstärke, Frequenzband und Verbindungsdauer bleiben in der bisherigen
+Darstellung verfügbar und erhalten keine eigenen Sensoren.
+
+Bei mehreren Treffern bleibt der Tracker anwesend. Jeder Sensor zeigt
+den gemeinsamen Wert, sofern dieser eindeutig ist, sonst `unknown`.
+Bei bestätigter Abwesenheit (`not_home`) bleiben die zuletzt bekannten
+Werte für IP-Adresse, MAC-Adresse, Hostname und „Zuletzt gesehen“ auch
+über Neustarts hinweg erhalten. Access Point und SSID melden `unknown`.
+Bei deaktiviertem Tracker oder einem Trackerstatus von `unavailable`
+melden alle sechs Sensoren `unavailable`. Gespeicherte Werte bleiben
+erhalten. Bei Teilausfällen zeigt die Integration weiterhin bestätigte
+Verbindungen an.
+
+Beim Update ordnet die Integration bestehende Entitäten automatisch zu.
+Entitäts-IDs, benutzerdefinierte Namen und Automationen bleiben ohne
+erneute Einrichtung erhalten. Beim Löschen eines Access Points, Trackers
+oder einer Gruppe entfernt die Integration die zugehörigen Entitäten und
+den Geräteeintrag, sofern ihn niemand mehr verwendet. Bei geteilter Nutzung
+bleiben der Geräteeintrag und die übrigen Entitäten erhalten.
+
 ## Geräte
 
 Die Integration zeigt alle erkannten WLAN-Geräte zur Auswahl an. Auch momentan

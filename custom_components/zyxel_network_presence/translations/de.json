@@ -155,5 +155,76 @@
       "empty": "Keine abwesenden Geräte.",
       "connected": "Das Gerät ist wieder verbunden."
     }
+  },
+  "entity": {
+    "device_tracker": {
+      "tracker": {
+        "name": "Anwesenheit"
+      },
+      "shared_tracker": {
+        "name": "{tracker} Anwesenheit"
+      }
+    },
+    "sensor": {
+      "ip": {
+        "name": "IP-Adresse"
+      },
+      "shared_ip": {
+        "name": "{tracker} IP-Adresse"
+      },
+      "mac": {
+        "name": "MAC-Adresse"
+      },
+      "shared_mac": {
+        "name": "{tracker} MAC-Adresse"
+      },
+      "hostname": {
+        "name": "Hostname"
+      },
+      "shared_hostname": {
+        "name": "{tracker} Hostname"
+      },
+      "access_point": {
+        "name": "Access Point"
+      },
+      "shared_access_point": {
+        "name": "{tracker} Access Point"
+      },
+      "ssid": {
+        "name": "SSID"
+      },
+      "shared_ssid": {
+        "name": "{tracker} SSID"
+      },
+      "last_seen": {
+        "name": "Zuletzt gesehen"
+      },
+      "shared_last_seen": {
+        "name": "{tracker} Zuletzt gesehen"
+      },
+      "success": {
+        "name": "Letzte erfolgreiche Abfrage"
+      },
+      "ap_count": {
+        "name": "Geräte"
+      },
+      "duration": {
+        "name": "Abfragedauer"
+      },
+      "error": {
+        "name": "Letzter Fehler"
+      },
+      "count": {
+        "name": "Anzahl"
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "Verbindung"
+      },
+      "presence": {
+        "name": "Anwesenheit"
+      }
+    }
   }
 }

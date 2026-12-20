@@ -14,6 +14,9 @@ Ein Auswahlkriterium für WLAN-Geräte anhand des WLAN-Namens (SSID), der MAC-Ad
 **Überwachtes Gerät**:
 Ein automatisch erkanntes und ausgewähltes oder manuell hinzugefügtes Gerät, dessen **WLAN-Anwesenheit** verfolgt wird.
 
+**Geräte-Tracker**:
+Eine benannte Überwachung der **WLAN-Anwesenheit** anhand eines **Gerätefilters**. Je nach Filter können mehrere WLAN-Geräte zu demselben Tracker passen.
+
 **Bekanntes Gerät**:
 Ein WLAN-Gerät, dessen MAC-Adresse bereits im überwachten WLAN erkannt wurde. Es muss dafür nicht als **überwachtes Gerät** ausgewählt sein.
 

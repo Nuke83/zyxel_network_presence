@@ -133,3 +133,63 @@ def test_expired_session(monkeypatch):
     )
     assert client.read() == []
     assert len(logins) == 1
+
+
+@pytest.mark.parametrize(
+    "rule,expected",
+    [
+        ({"mac": ROW["mac"]}, True),
+        ({"mac": ROW["mac"], "ip": ROW["ip"], "mode": "and"}, True),
+        ({"mac": ROW["mac"], "ssid": "Home"}, True),
+        ({"mac": ROW["mac"], "ip": ROW["ip"], "mode": "or"}, False),
+        ({"ip": ROW["ip"]}, False),
+        ({"ssid": "Home"}, False),
+        ({"mac": "12:34:*:*:*:*"}, False),
+    ],
+)
+def test_registry_identity(rule, expected):
+    from custom_components.zyxel_network_presence.devices import required_mac
+
+    assert required_mac({"include": [rule]}) == (ROW["mac"] if expected else None)
+
+
+def test_common_values():
+    from custom_components.zyxel_network_presence.model import common_values
+
+    a = dict(ROW, last_seen="2026-02-02T00:00:00+00:00")
+    b = dict(a, ip=None, mac="12:34:56:78:90:BC", last_seen="2026-02-02T00:00:01+00:00")
+    for rows in ([a, b], [b, a]):
+        result = common_values(rows)
+        assert result["mac"] is result["ip"] is None
+        assert result["ssid"] == "Home"
+        assert result["last_seen"] == b["last_seen"]
+
+
+def test_metadata(monkeypatch):
+    from types import SimpleNamespace
+
+    client = Client({"host": "example.test"})
+    responses = iter(
+        [
+            "{'_serial_number':'AB1234'}",
+            "{'_Model_Name':'NWA50AX Pro','_Firmware_Version':'V7.12(1)'}",
+            "{'_MAC':'12-34-56-78-90-AB'}",
+        ]
+    )
+    monkeypatch.setattr(
+        client,
+        "request",
+        lambda *args: SimpleNamespace(status_code=200, text=next(responses)),
+    )
+    assert client.device_metadata() == {
+        "serial_number": "AB1234",
+        "model": "NWA50AX Pro",
+        "sw_version": "V7.12(1)",
+        "mac": ROW["mac"],
+    }
+
+    def fail(*args):
+        raise Failure("cannot_connect")
+
+    monkeypatch.setattr(client, "request", fail)
+    assert client.device_metadata() == {}
